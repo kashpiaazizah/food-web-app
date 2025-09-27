@@ -1,0 +1,25 @@
+const input = document.getElementById("countryinput");
+const button = document.getElementById("searchbutton");
+const cont = document.getElementById("mealcontain");
+ button.addEventListener("click", async () =>{
+    const country = input.value.trim();
+    
+    const res = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?a=${country}`
+);
+    const obj = await res.json();
+    
+    const food = obj.meals;
+    cont.innerHTML = "";
+    food.forEach(meal => {
+        const card = document.createElement("div");
+        card.classList.add("card");
+        const img = document.createElement("img");
+        img.src = meal.strMealThumb;
+        img.alt = meal.strMeal;
+        const title = document.createElement("h2");
+        title.textContent = meal.strMeal;
+        card.appendChild(img);
+        card.appendChild(title);
+        cont.appendChild(card);
+    });
+ })
